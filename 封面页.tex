@@ -1,0 +1,95 @@
+% =========================================================
+%  本科毕业论文（设计）封面页  LaTeX 版本
+%  由 6a37fea8e7aaa24f9779c7cc_封面页.doc 转换而来
+%  编译方式：xelatex 封面页.tex
+% =========================================================
+\documentclass[a4paper,12pt]{article}
+
+% ---------- 中文支持 ----------
+\usepackage[UTF8, scheme=plain]{ctex}
+
+% ---------- 页面与版式 ----------
+\usepackage[
+    paperwidth  = 21cm,
+    paperheight = 29.7cm,
+    left        = 3cm,
+    right       = 2.5cm,
+    top         = 2.8cm,
+    bottom      = 2.5cm
+]{geometry}
+
+\usepackage{graphicx}     % 插图
+\usepackage{ulem}         % 下划线（\uline）
+\usepackage{array}        % 表格列格式
+%\usepackage{ragged2e}     % 对齐（不需要）
+\usepackage{setspace}     % 行距
+\usepackage{xcolor}
+
+% ---------- 字体设置 ----------
+% ctex 已内置 \songti（宋体）、\heiti（黑体）、\kaishu（楷书）、\fangsong（仿宋）
+% 标题字体（华文中宋在 Linux 下通常不可用，使用宋体加粗近似）
+\newcommand{\titlefont}{\songti}
+
+% ---------- 段落与行距 ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.5}
+
+% ---------- 下划线长度宏 ----------
+\newcommand{\fillline}[1]{\rule[-0.3em]{#1}{0.4pt}}
+
+\begin{document}
+\thispagestyle{empty}
+
+% =========================================================
+%  顶部留白
+% =========================================================
+\vspace*{1cm}
+
+% =========================================================
+%  校徽 / Logo 图片
+% =========================================================
+\begin{center}
+    \includegraphics[width=10cm]{封面图片.png}
+\end{center}
+
+\vspace{1.2cm}
+
+% =========================================================
+%  大标题：本科毕业论文（设计）
+% =========================================================
+\begin{center}
+    {\heiti\zihao{2} 本科毕业论文（设计）}
+\end{center}
+
+\vspace{1.5cm}
+
+% =========================================================
+%  信息填写表格
+%  说明：原 doc 中下划线区域为填写位置，并附有字体说明
+%  （中文：三号/四号宋体加粗；英文：小三号 Times New Roman）
+% =========================================================
+\begin{center}
+\renewcommand{\arraystretch}{1.8}
+\large
+\begin{tabular}{l@{\hspace{2em}}l}
+    \heiti 题\qquad 目 & \fillline{8.5cm} \\
+    \heiti 姓\qquad 名 & \fillline{8.5cm} \\
+    \heiti 学\qquad 号 & \fillline{8.5cm} \\
+    \heiti 所在学院 & \fillline{8.5cm} \\
+    \heiti 年级专业 & \fillline{8.5cm} \\
+    \heiti 指导教师 & \fillline{3.75cm}\heiti 职称\fillline{3.75cm} \\
+    \heiti 完成时间 & \fillline{3.75cm}\heiti 年\fillline{1.625cm}月\fillline{1.625cm}日 \\
+\end{tabular}
+\end{center}
+
+\vfill
+
+% =========================================================
+%  原文档中的字体填写说明（保留作为注释参考）
+%  - 题目（中文）：三号宋体，加粗；（英文）：小三号，Times New Roman
+%  - 姓名 / 学号 / 所在学院 / 年级专业 / 指导教师职称：四号宋体，加粗
+%  - 完成时间：小四号宋体，加粗
+% =========================================================
+
+\end{document}

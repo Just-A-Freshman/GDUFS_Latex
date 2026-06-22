@@ -1,0 +1,60 @@
+% ============================================================
+% 第五章 预测与结论 —— 演示文件
+% ============================================================
+\chapter{预测与结论}
+
+\section{模型预测}
+
+利用已建立的 SARIMA 模型对 2026 年 1 月至 6 月的
+全国餐饮月度收入进行预测。
+
+%% 插入预测结果图
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{这是一张示范性图片.png}
+\caption{2026 年上半年餐饮收入预测结果}
+\label{fig:forecast}
+\end{figure}
+
+\section{预测效果评估}
+
+%% 表格：预测值与置信区间
+\begin{table}[H]
+\centering
+\caption{2026 年 1--6 月预测结果}
+\label{tab:forecast}
+\begin{tabular}{c|ccc}
+\toprule
+月份 & 预测值（亿元） & 95\% 下限 & 95\% 上限 \\
+\midrule
+1 月 & 4850 & 4620 & 5080 \\
+2 月 & 4420 & 4160 & 4680 \\
+3 月 & 5120 & 4830 & 5410 \\
+4 月 & 4980 & 4670 & 5290 \\
+5 月 & 5260 & 4930 & 5590 \\
+6 月 & 5400 & 5050 & 5750 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+使用 MAPE 和 RMSE 两个指标评估模型预测精度：
+\begin{equation}
+    \text{MAPE} = \frac{1}{n}\sum_{i=1}^{n}
+    \left|\frac{y_i - \hat{y}_i}{y_i}\right| \times 100\%
+    \label{eq:mape}
+\end{equation}
+\begin{equation}
+    \text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}
+    (y_i - \hat{y}_i)^2}
+    \label{eq:rmse}
+\end{equation}
+
+\section{结论}
+
+本文基于 SARIMA 乘法模型对全国餐饮月度收入进行了建模与预测。
+实证结果表明，该模型能够较好地捕捉餐饮收入数据的趋势性
+和季节性特征，样本外预测误差在可接受范围内。
+
+%% 注释：研究展望
+% 未来可考虑引入外部解释变量（如 CPI、社零总额等），
+% 构建 SARIMAX 模型以进一步提升预测精度。

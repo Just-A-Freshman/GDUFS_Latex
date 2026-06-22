@@ -1,0 +1,159 @@
+% !TEX program = xelatex
+% !TEX encoding = UTF-8
+
+\documentclass[fontset=windows, oneside]{ctexbook}
+
+%% ========== 页面设置 ==========
+\usepackage[top=2.54cm, bottom=2.54cm, left=3.17cm, right=3.17cm]{geometry}
+
+%% ========== 字体 ==========
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{setspace}
+\onehalfspacing
+
+%% ========== 常用宏包 ==========
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{fancyvrb}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage[bookmarksnumbered, colorlinks, linkcolor=black, citecolor=black, urlcolor=black]{hyperref}
+\usepackage{ulem}
+\newcommand{\filltext}[2]{\rlap{\rule[-0.3em]{#1}{0.4pt}}\makebox[#1][c]{#2}}
+\renewcommand{\ULthickness}{0.4pt}
+\usepackage{caption}
+\usepackage{subcaption}
+
+%% ========== 图形路径 ==========
+\graphicspath{{./figures/}{./cover/}}
+
+%% ========== 章节标题格式 ==========
+\ctexset{
+    chapter = {
+        format   = {\centering\heiti\zihao{3}},
+        name     = {第,章},
+        number   = {\arabic{chapter}},
+        aftername = {},
+        beforeskip = {10pt},
+        afterskip  = {20pt},
+    },
+    section = {
+        format   = {\heiti\zihao{4}},
+        aftername = {},
+        beforeskip = {10pt},
+        afterskip  = {10pt},
+    },
+    subsection = {
+        format   = {\heiti\zihao{-4}},
+        aftername = {},
+        beforeskip = {10pt},
+        afterskip  = {10pt},
+    },
+    subsubsection = {
+        format   = {\heiti\zihao{-4}},
+        aftername = {},
+        beforeskip = {10pt},
+        afterskip  = {10pt},
+    },
+}
+
+%% ========== 目录设置 ==========
+\ctexset{
+    contentsname = {目\hspace{1em}录},
+}
+
+%% ========== 页眉页脚 ==========
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\songti\zihao{-5}\leftmark}
+\fancyhead[RO]{\songti\zihao{-5}\rightmark}
+\fancyfoot[C]{\songti\zihao{-5}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{\markboth{第\thechapter 章~#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection~#1}}
+
+%% ========== 图表标题格式 ==========
+\captionsetup[figure]{
+    name      = {图},
+    labelsep  = {space},
+    font      = {small, bf},
+    position  = {bottom},
+}
+\captionsetup[table]{
+    name      = {表},
+    labelsep  = {space},
+    font      = {small, bf},
+    position  = {top},
+}
+
+%% ========== 正文段落格式 ==========
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+
+%% ========== 参考文献设置 ==========
+\usepackage[numbers, sort&compress]{natbib}
+
+%% ========== 代码环境 ==========
+\DefineVerbatimEnvironment{code}{Verbatim}{
+    fontsize = \zihao{5},
+    fontfamily = tt,
+    frame = single,
+    framesep = 5pt,
+    rulecolor = \color{gray},
+}
+
+%% ========== 文档开始 ==========
+\begin{document}
+
+%% ========== 封面 ==========
+\begin{titlepage}
+\thispagestyle{empty}
+\newgeometry{left=3cm, right=2.5cm, top=2.8cm, bottom=2.5cm}
+\input{封面页_填充}
+\restoregeometry
+\end{titlepage}
+
+%% ========== 前页：摘要、目录 ==========
+\frontmatter
+\pagenumbering{Roman}
+
+%% ---------- 中文摘要 ----------
+\chapter*{摘\hspace{2em}要}
+\addcontentsline{toc}{chapter}{摘要}
+\thispagestyle{empty}
+
+\songti\zihao{-4}
+论文摘要，简单理解就是论文的 “精华浓缩版”。它用精炼的语言把论文里最重要的内容呈现出来，涵盖研究的起因、采用的方法、得出的结果，以及研究的重要意义等。摘要一般位于论文开头，读者接触论文时，首先看到的就是摘要，因此它的质量直接影响读者对论文的第一印象。
+\vspace{1em}
+
+\noindent {\songti\zihao{-4}\bfseries 关键词：}请输入文本。
+
+
+%% ---------- 目录 ----------
+\tableofcontents
+\thispagestyle{empty}
+
+%% ========== 正文 ==========
+\mainmatter
+\pagenumbering{arabic}
+
+\input{main_body/ch1}
+\input{main_body/ch2}
+\input{main_body/ch3}
+\input{main_body/ch4}
+\input{main_body/ch5}
+
+%% ========== 参考文献 ==========
+\input{others/refs}
+
+%% ========== 附录 ==========
+\appendix
+\input{others/app_a}
+
+\end{document}

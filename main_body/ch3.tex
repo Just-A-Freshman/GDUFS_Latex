@@ -1,0 +1,51 @@
+% ============================================================
+% 第三章 描述性统计分析 —— 演示文件
+% ============================================================
+\chapter{描述性统计分析}
+
+\section{基本统计量}
+
+在进行 SARIMA 建模之前，首先对餐饮收入数据进行描述性统计分析，
+以了解数据的基本分布特征。
+
+%% 表格：描述性统计量
+\begin{table}[H]
+\centering
+\caption{餐饮月度收入描述性统计量}
+\label{tab:descriptive}
+\begin{tabular}{lccc}
+\toprule
+统计量 & 数值 & 统计量 & 数值 \\
+\midrule
+均值 & 4712.5 & 最小值 & 3180.2 \\
+中位数 & 4685.0 & 最大值 & 6240.8 \\
+标准差 & 782.3  & 偏度 & 0.15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+样本均值与标准差的计算公式如下：
+\begin{equation}
+    \bar{y} = \frac{1}{n}\sum_{i=1}^{n} y_i,
+    \quad
+    s = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(y_i - \bar{y})^2}
+    \label{eq:stats}
+\end{equation}
+
+\section{平稳性检验}
+
+%% 插入检验结果图
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{这是一张示范性图片.png}
+\caption{一阶差分后的序列自相关图}
+\label{fig:acf-diff}
+\end{figure}
+
+采用 ADF 检验对序列进行平稳性判断。检验结果表明，
+原序列为非平稳序列，一阶差分后在 1\% 显著性水平下拒绝
+单位根假设，序列平稳。
+
+%% 注释：ADF 检验的零假设
+% ADF 检验的零假设 H0 为序列存在单位根（非平稳），
+% 备择假设 H1 为序列平稳。当 p 值小于显著性水平时拒绝 H0。

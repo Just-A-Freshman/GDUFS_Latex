@@ -1,0 +1,52 @@
+% ============================================================
+% 第四章 SARIMA 模型构建 —— 演示文件
+% ============================================================
+\chapter{SARIMA 模型构建}
+
+\section{模型识别}
+
+SARIMA 模型的一般形式为 SARIMA$(p,d,q)(P,D,Q)_s$，
+其中 $s$ 为季节周期长度（本文取 $s=12$）。
+
+%% 核心公式：SARIMA 乘法模型
+SARIMA 乘法模型可表示为：
+\begin{equation}
+    \Phi(B^s)\phi(B)(1-B^s)^D(1-B)^d y_t
+    = \Theta(B^s)\theta(B)\varepsilon_t
+    \label{eq:sarima}
+\end{equation}
+其中 $B$ 为滞后算子，$\phi(B)$ 和 $\theta(B)$ 分别为
+非季节自回归和移动平均多项式，$\Phi(B^s)$ 和 $\Theta(B^s)$
+分别为季节自回归和移动平均多项式。
+
+\section{模型定阶}
+
+%% 插入模型定阶示意图
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{这是一张示范性图片.png}
+\caption{不同模型阶数的 AIC 热力图}
+\label{fig:aic-heatmap}
+\end{figure}
+
+通过 AIC 准则选择最优模型参数，备选模型的 AIC 值对比如下：
+
+%% 表格：模型对比
+\begin{table}[H]
+\centering
+\caption{各候选模型 AIC 对比}
+\label{tab:model-compare}
+\begin{tabular}{c|c|c}
+\toprule
+模型 & AIC & BIC \\
+\midrule
+SARIMA(1,1,1)(1,1,1)$_{12}$ & 1823.4 & 1841.2 \\
+SARIMA(1,1,2)(1,1,1)$_{12}$ & 1821.7 & 1842.6 \\
+SARIMA(2,1,1)(0,1,1)$_{12}$ & 1819.2 & 1837.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% 注释：模型选择依据
+% 综合考虑 AIC 与 BIC 最小化原则以及参数显著性，
+% 最终选定 SARIMA(2,1,1)(0,1,1)_12 作为最优模型。

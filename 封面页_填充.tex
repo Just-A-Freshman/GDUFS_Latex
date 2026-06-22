@@ -1,0 +1,47 @@
+%% 封面页 —— 可独立编译，也可通过 \input 引入 论文.tex
+\documentclass{standalone}
+\usepackage[UTF8, scheme=plain]{ctex}
+\usepackage{graphicx}
+
+%% 下划线填充宏（供独立编译时使用；被主文档引用时由主文档提供）
+\newcommand{\filltext}[2]{\rlap{\rule[-0.3em]{#1}{0.4pt}}\makebox[#1][c]{#2}}
+
+\begin{document}
+\thispagestyle{empty}
+
+\vspace*{0.6cm}
+
+\begin{center}
+    \includegraphics[width=10cm]{封面图片.png}
+\end{center}
+
+\vspace{1.2cm}
+
+\begin{center}
+    {\heiti\zihao{2} 本科毕业论文（设计）}
+\end{center}
+
+\vspace{1.2cm}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\large
+\begin{tabular}{l@{\hspace{2em}}l}
+    \heiti 题\qquad 目 & \vtop{\hsize=10.2cm\parindent=0pt
+      \hbox{\rlap{\rule[-0.3em]{10.2cm}{0.4pt}}\makebox[10.2cm][c]{\heiti\zihao{3}基于 SARIMA 乘法模型的全国餐饮月度}}\vskip 12pt
+      \hbox{\rlap{\rule[-0.3em]{10.2cm}{0.4pt}}\makebox[10.2cm][c]{\heiti\zihao{3}收入建模与预测}}\vskip 14pt
+      \hbox{\rlap{\rule[-0.3em]{10.2cm}{0.4pt}}\makebox[10.2cm][c]{\fontspec{Times New Roman}\zihao{-3}Modeling and Forecasting of China's}}\vskip 12pt
+      \hbox{\rlap{\rule[-0.3em]{10.2cm}{0.4pt}}\makebox[10.2cm][c]{\fontspec{Times New Roman}\zihao{-3}Monthly Catering Revenue Based on}}\vskip 12pt
+      \hbox{\rlap{\rule[-0.3em]{10.2cm}{0.4pt}}\makebox[10.2cm][c]{\fontspec{Times New Roman}\zihao{-3}SARIMA Multiplicative Model}}} \\
+    \heiti 姓\qquad 名 & \filltext{10.2cm}{\zihao{4}姓\qquad 名} \\
+    \heiti 学\qquad 号 & \filltext{10.2cm}{\zihao{4}20202000000} \\
+    \heiti 所在学院 & \filltext{10.2cm}{\zihao{4}所在学院} \\
+    \heiti 年级专业 & \filltext{10.2cm}{\zihao{4}年级\qquad 专业} \\
+    \heiti 指导教师 & \filltext{4.6cm}{\zihao{4}指导老师}\heiti 职称\songti\filltext{4.6cm}{\zihao{4}职称} \\
+    \heiti 完成时间 & \filltext{4.6cm}{\zihao{-4}20XX}\heiti 年\filltext{2.05cm}{\zihao{-4}X}月\filltext{2.05cm}{\zihao{-4}X}日 \\
+\end{tabular}
+\end{center}
+
+\vfill
+
+\end{document}
